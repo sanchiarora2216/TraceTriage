@@ -2,29 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TraceTriage · Financial verification research</title>
+<title>TraceTriage | Research overview &amp; interactive demo | Sanchi Arora</title>
+<meta name="description" content="TraceTriage is an exploratory, AI-assisted research prototype studying cost-aware verification and cascading errors in financial AI workflows. Explore the research and interactive simulation.">
+<link rel="canonical" href="https://sanchiarora2216.github.io/TraceTriage/demo.html">
+<meta property="og:title" content="TraceTriage | Research overview &amp; interactive demo">
+<meta property="og:description" content="Cost-aware verification for financial AI workflows — exploratory research by Sanchi Arora.">
 <style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#182e37;background:#f6f8f7;line-height:1.6;--line:#dae4e1;--accent:#096d64;--quiet:#566d71}
 *{box-sizing:border-box}body{margin:0}header{background:#103c3b;color:white;padding:42px max(24px,calc((100vw - 1080px)/2))}
 header p{max-width:760px;color:#dbeee9;margin:8px 0 0}h1{font-size:clamp(28px,5vw,46px);line-height:1.13;margin:0;letter-spacing:-1px}h2{margin:0 0 10px;line-height:1.2;font-size:23px}main{max-width:1128px;padding:24px;margin:auto}section{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin:0 0 18px}p{margin:8px 0 16px}.muted{color:var(--quiet);font-size:14px}.controls{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:20px}.control{min-width:160px;flex:1}label{font-weight:650;display:block;font-size:14px}input[type=range]{width:100%;accent-color:var(--accent)}select{font:inherit;width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:white;color:inherit}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.metric{background:#eef6f4;border-radius:8px;padding:15px}.metric strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.metric span{font-size:13px;color:var(--quiet)}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}th{font-size:12px;color:var(--quiet)}.checked{background:#e9f6ef}.bad{color:#9b4739}.good{color:#087367}.scroll{overflow:auto}img{max-width:100%;height:auto;display:block;margin:auto}footer{color:var(--quiet);font-size:13px;padding:2px 0 28px}@media(max-width:560px){.metrics{grid-template-columns:1fr}.metric{display:flex;justify-content:space-between;align-items:center}section{padding:16px}header{padding:30px 24px}main{padding:14px}}
+
+html{scroll-behavior:smooth}section{scroll-margin-top:16px}a{color:var(--accent);text-underline-offset:3px}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0d8d7e;outline-offset:3px}header .eyebrow{color:#a7d8ce;font-size:13px;font-weight:650;letter-spacing:.04em;margin:0 0 12px}header nav{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:24px;align-items:center}header nav a{color:white;font-weight:600;font-size:14px}header nav a.primary{background:#fff;color:#103c3b;text-decoration:none;border-radius:7px;padding:9px 14px}header nav a:focus-visible{outline-color:#fff}section h3{font-size:17px;margin:20px 0 6px}section ul{padding-left:22px;margin:8px 0 16px}section li{margin:4px 0}.callout{background:#eef6f4;border-left:3px solid var(--accent);padding:12px 15px;margin:16px 0;border-radius:0 7px 7px 0}.callout p{margin:0}figure{margin:12px 0 16px}figcaption{font-size:13px;color:var(--quiet);margin-top:8px}.scroll:focus-visible{outline:3px solid var(--accent);outline-offset:3px}footer a{color:var(--accent)}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media(max-width:560px){header nav{gap:12px 16px;margin-top:18px}.metric strong{font-size:21px}table{min-width:500px}}
 </style>
 </head>
 <body>
-<header><h1>TraceTriage</h1><p>Budget-constrained verification for financial AI workflows. A reproducible research prototype for allocating checks and repairing dependent calculations.</p></header>
+<header id="top">
+<p class="eyebrow">Sanchi Arora · Independent exploratory research · v0.2</p>
+<h1>TraceTriage</h1>
+<p>Cost-aware verification for reliable financial AI workflows. An AI-assisted research prototype for allocating limited checks and repairing affected calculations.</p>
+<nav aria-label="Page sections">
+<a class="primary" href="#demo">Try interactive demo</a>
+<a href="#overview">Research overview</a>
+<a href="#results">Pilot results</a>
+<a href="#next-steps">Next steps</a>
+</nav>
+</header>
 <main>
-<section><h2>Audit a synthetic financial trace</h2><p>One forecast error can distort profit, valuation and debt-capacity estimates. Set a budget, choose a verification policy and see which steps are checked.</p>
+<section id="overview">
+<h2>Research overview</h2>
+<p>Financial AI workflows often involve dependent steps: one incorrect input can propagate through a forecast, valuation or recommendation. Checking every step can be expensive. TraceTriage investigates which checks are worth performing when verification resources are limited.</p>
+<h3>Research question</h3>
+<p>Can dependency-aware verification reduce cascading errors under a fixed checking budget, especially when estimated error risks are inaccurate?</p>
+<h3>Approach</h3>
+<ul>
+<li>Represent calculations and their dependencies as a graph.</li>
+<li>Prioritize checks using estimated local error risk, downstream impact and verification cost.</li>
+<li>Verify a selected value against evidence, then recompute its affected descendants.</li>
+<li>Compare the policy with alternative check-selection strategies under matched synthetic budgets.</li>
+</ul>
+<div class="callout"><p><strong>Current status:</strong> An exploratory v0.2 pilot with 20 passing unit tests, eight policies across 120 independently generated synthetic workflows, and 17,280 policy-trial records. The pilot uses simulations; real-agent performance has not been validated.</p></div>
+</section>
+<section id="demo"><h2>Interactive demo: audit a synthetic financial trace</h2><p>One forecast error can distort profit, valuation and debt-capacity estimates. Set a budget, choose a verification policy and see which steps are checked.</p>
 <div class="controls">
 <div class="control"><label for="err">Revenue error: <output id="errValue">+20</output></label><input id="err" type="range" min="-30" max="30" step="5" value="20"></div>
 <div class="control"><label for="budget">Verification budget: <output id="budgetValue">2</output> / 7 units</label><input id="budget" type="range" min="0" max="7" value="2"></div>
 <div class="control"><label for="policy">Policy</label><select id="policy"><option value="risk">TraceTriage (risk × impact)</option><option value="impact">Impact only</option><option value="final">Final only</option><option value="none">No verification</option></select></div>
 </div>
 <div class="metrics"><div class="metric"><span>Check cost</span><strong id="cost">2 / 7</strong></div><div class="metric"><span>Normalized output loss</span><strong id="loss">2.00 → 0.00</strong></div><div class="metric"><span>Recomputed nodes</span><strong id="count">4 / 5</strong></div></div>
-<div class="scroll"><table><thead><tr><th>Calculation</th><th>Observed</th><th>Repaired</th><th>Truth</th><th>Audit action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Audit results (scroll horizontally if needed)"><table><thead><tr><th>Calculation</th><th>Observed</th><th>Repaired</th><th>Truth</th><th>Audit action</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="muted" id="evidence" aria-live="polite"></p>
 <p class="muted">Fictional currency units and illustrative proxy formulas. Verification removes a checked node's local error; other errors remain. This is a deterministic simulation, not a real valuation or LLM response.</p></section>
-<section><h2>Measured pilot results</h2><p>Both graph families were evaluated with 40 seeded trials at each size and condition. Cost is a synthetic check-cost cap, not dollars or tokens.</p><img src="assets/comparison.png" alt="Grouped bars compare random, risk-only, impact-only, TraceTriage and shrinkage policies at a 10% check budget in two financial graph families and two risk regimes."><p class="muted">The pilot assumes known linear dependencies, independent symmetric errors and perfect local checks. No real model calls or production performance are measured; the shrinkage variant is not consistently better under risk shift.</p></section>
-<section><h2>Risk calibration stress test (v0.2)</h2><p>Sixty fresh graph seeds per family. The observed ranking changes under risk mismatch; the envelope is a conservative heuristic, not a universal winner.</p><img src="assets/stress_curves.png" alt="Four panels showing measured loss reduction as synthetic risk shift increases."><p class="muted">Two graph families, nine conditions, two budgets and eight policies. See the complete <a href="./">public research overview</a> for hypotheses, limitations and actual measured outcomes.</p></section><section><h2>What the fellowship would investigate</h2><p>Calibrate verification risk on real financial agent traces, compare methods under equal measured costs, and test incomplete graphs, noisy verifiers, and decision-level consequences. The prototype establishes a controlled starting point, not a proven enterprise solution.</p><p><a href="./">Project overview</a> · <a href="./">Project summary</a> · <a href="./">Research overview</a></p></section>
-<footer>TraceTriage v0.2 · Independent AI-assisted research pilot · December 26, 2026 · Interactive showcase uses precomputed illustrative outcomes.</footer>
+<section id="results"><h2>Measured pilot results</h2><p>Both graph families were evaluated with 40 seeded trials at each size and condition. Cost is a synthetic check-cost cap, not dollars or tokens.</p><img src="assets/comparison.png" alt="Grouped bars compare random, risk-only, impact-only, TraceTriage and shrinkage policies at a 10% check budget in two financial graph families and two risk regimes."><p class="muted">The pilot assumes known linear dependencies, independent symmetric errors and perfect local checks. No real model calls or production performance are measured; the shrinkage variant is not consistently better under risk shift.</p></section>
+<section id="stress-test"><h2>Risk calibration stress test (v0.2)</h2><p>Sixty fresh graph seeds per family. The observed ranking changes under risk mismatch; the envelope is a conservative heuristic, not a universal winner.</p><img src="assets/stress_curves.png" alt="Four panels showing measured loss reduction as synthetic risk shift increases."><p class="muted">Two graph families, nine conditions, two budgets and eight policies.</p>
+<h3>Example: rolling cash-flow workflows</h3>
+<p class="muted">501 nodes · 10% simulated verification-cost cap · 60 graph seeds per condition. Percent reduction in mean normalized squared output error; higher is better.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Stress test result table"><table>
+<thead><tr><th scope="col">Risk condition</th><th scope="col">TraceTriage</th><th scope="col">Impact-only</th><th scope="col">Risk envelope</th></tr></thead>
+<tbody><tr><td>Calibrated</td><td>50.2%</td><td>21.9%</td><td>51.7%</td></tr><tr><td>Maximum calculation-heavy shift</td><td>26.6%</td><td>40.1%</td><td>33.2%</td></tr></tbody>
+</table></div>
+<p>Risk-aware selection performed better than impact-only selection under calibrated risks in this example, but the ranking reversed under the specified risk shift. This illustrates why risk calibration matters; it does not establish a universally best policy.</p>
+</section><section id="next-steps"><h2>What the fellowship would investigate</h2><p>Calibrate verification risk on real financial agent traces, compare methods under equal measured costs, and test incomplete graphs, noisy verifiers, and decision-level consequences. The prototype establishes a controlled starting point, not a proven enterprise solution.</p><h3>Research documentation</h3>
+<p>The complete implementation, technical reports and unpublished experimental records are maintained privately and are available for authorized review upon request. This public showcase includes only the overview, synthetic demo and selected pilot results.</p>
+</section>
+<footer>
+<p>TraceTriage v0.2 · Independent AI-assisted research pilot · December 26, 2026 · Interactive showcase uses precomputed illustrative outcomes.</p>
+<p><a href="https://sanchiarora2216.github.io/Sanchi-Arora-portfolio/">Sanchi Arora’s portfolio</a> · <a href="https://github.com/sanchiarora2216/TraceTriage">Public project repository</a> · <a href="#top">Back to top</a></p>
+</footer>
 </main>
 <script>
 const nodes = [{"name":"Revenue","evidence":"Fictional revised forecast, cell B4"},{"name":"Operating cost","evidence":"Fictional forecast, cell B5"},{"name":"Profit","evidence":"Revenue − costs"},{"name":"Valuation proxy","evidence":"Profit × 5"},{"name":"Debt capacity proxy","evidence":"Profit × 2"}];
